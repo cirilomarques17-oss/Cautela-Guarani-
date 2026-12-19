@@ -1,0 +1,3 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Cautela VBTP Guarani</title><body>Carregando...<script>
+(async()=>{const b=new Uint8Array(await(await fetch('cautela-guarani.zip',{cache:'no-store'})).arrayBuffer());const v=new DataView(b.buffer);const m=v.getUint16(8,true),c=v.getUint32(18,true),s=30+v.getUint16(26,true)+v.getUint16(28,true);let d=b.slice(s,s+c);if(m==8)d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());const h=new TextDecoder().decode(d);document.open();document.write(h);document.close();})().catch(e=>document.body.textContent='Erro: '+e)
+</script>
